@@ -46,7 +46,8 @@ class Buffer:
                  allow_nvlink_for_low_latency_mode: bool = True,
                  allow_mnnvl: bool = False,
                  explicitly_destroy: bool = False,
-                 comm: Optional["mpi4py.MPI.Comm"] = None) -> None:
+                 comm: Optional["mpi4py.MPI.Comm"] = None,
+                 enable_shrink: bool = False) -> None:
         """
         Initialize the communication buffer.
 
@@ -66,7 +67,12 @@ class Buffer:
                 otherwise, the resources will be released by the destructor.
                 Note: Releasing resources in the destructor may cause Python's exception handling process to hang.
             comm: the `mpi4py.MPI.Comm` communicator to use in case the group parameter is absent.
+            enable_shrink: compatibility flag used by vLLM's low-latency
+                manager. This pinned DeepEP does not implement fault-tolerant
+                buffer shrinking.
         """
+        if enable_shrink:
+            raise NotImplementedError("this DeepEP pin does not support buffer shrinking")
         check_nvlink_connections(group)
 
         # Initialize the CPP runtime

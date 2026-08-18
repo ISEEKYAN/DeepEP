@@ -26,6 +26,15 @@
 #define __CUDACC_RDC__ // NOLINT(*-reserved-identifier)
 #endif
 
+// NVSHMEM >= 3.3.20 declares its device state as an extern symbol when RDC
+// is enabled.  Define this before including NVSHMEM headers so DeepEP does
+// not instantiate a second, incompatible copy of the device state.
+#ifndef DISABLE_NVSHMEM
+#ifndef __CUDACC_RDC__
+#define __CUDACC_RDC__ // NOLINT(*-reserved-identifier)
+#endif
+#endif
+
 // Remove Torch restrictions
 #ifdef __CUDA_NO_HALF_CONVERSIONS__
 #undef __CUDA_NO_HALF_CONVERSIONS__

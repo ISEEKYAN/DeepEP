@@ -124,9 +124,9 @@ class Buffer:
             # token buffer itself is small.
             os.environ.setdefault('NVSHMEM_QP_DEPTH', '1024')
 
-            # Reduce gpu memory usage
-            # 6 default teams + 1 extra team
-            os.environ['NVSHMEM_MAX_TEAMS'] = '7'
+            # Reduce GPU memory usage unless the launcher provided the larger
+            # budget required by multi-node low-latency teams.
+            os.environ.setdefault('NVSHMEM_MAX_TEAMS', '7')
             # Disable NVLink SHArP
             os.environ['NVSHMEM_DISABLE_NVLS'] = '1'
             # NVSHMEM requires at least 256 MiB.  Keep DeepEP's historical

@@ -95,7 +95,7 @@ bool Buffer::is_available() const {
 }
 
 bool Buffer::is_internode_available() const {
-    return is_available() and num_ranks > NUM_MAX_NVL_PEERS;
+    return is_available() and num_rdma_ranks > 1;
 }
 
 int Buffer::get_num_rdma_ranks() const {

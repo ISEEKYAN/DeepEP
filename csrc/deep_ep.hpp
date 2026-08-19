@@ -23,7 +23,8 @@
 namespace deep_ep {
 
 struct Buffer {
-    EP_STATIC_ASSERT(NUM_MAX_NVL_PEERS == 8, "The number of maximum NVLink peers must be 8");
+    EP_STATIC_ASSERT(NUM_MAX_NVL_PEERS == 4 or NUM_MAX_NVL_PEERS == 8,
+                     "The number of maximum NVLink peers must be 4 or 8");
 
 private:
     // Low-latency mode buffer

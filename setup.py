@@ -33,9 +33,15 @@ if __name__ == '__main__':
     if not disable_nvshmem:
         assert os.path.exists(nvshmem_dir), f'The specified NVSHMEM directory does not exist: {nvshmem_dir}'
 
+    num_max_nvl_peers = int(os.getenv('DEEPEP_NUM_MAX_NVL_PEERS', '8'))
+    assert num_max_nvl_peers in (4, 8), (
+        'DEEPEP_NUM_MAX_NVL_PEERS must be 4 or 8'
+    )
+    topology_flag = f'-DNUM_MAX_NVL_PEERS={num_max_nvl_peers}'
     cxx_flags = ['-O3', '-Wno-deprecated-declarations', '-Wno-unused-variable',
-                 '-Wno-sign-compare', '-Wno-reorder', '-Wno-attributes']
-    nvcc_flags = ['-O3', '-Xcompiler', '-O3']
+                 '-Wno-sign-compare', '-Wno-reorder', '-Wno-attributes',
+                 topology_flag]
+    nvcc_flags = ['-O3', '-Xcompiler', '-O3', topology_flag]
     sources = ['csrc/deep_ep.cpp', 'csrc/kernels/runtime.cu', 'csrc/kernels/layout.cu', 'csrc/kernels/intranode.cu']
     include_dirs = ['csrc/']
     library_dirs = []
@@ -97,6 +103,7 @@ if __name__ == '__main__':
     print(f' > Link flags: {extra_link_args}')
     print(f' > Arch list: {os.environ["TORCH_CUDA_ARCH_LIST"]}')
     print(f' > NVSHMEM path: {nvshmem_dir}')
+    print(f' > Maximum local NVLink peers: {num_max_nvl_peers}')
     print()
 
     # noinspection PyBroadException
